@@ -3,8 +3,8 @@ import java.io.*;
 
 // NOTES
 // ARRAYLIST - is different from ARRAYS -
-// LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get() method and then .equals to compare
-// LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER
+// LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get(index) method and then .equals(t) - where t is the element to compare
+// LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER then u can use .get(index) to display the value at that index
 
 
 class Fundamentals {
