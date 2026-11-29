@@ -1,6 +1,12 @@
 import java.util.*;
 import java.io.*;
 
+// NOTES
+// ARRAYLIST - is different from ARRAYS -
+// LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get() method and then .equals to compare
+// LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER
+
+
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
         ArrayList<Integer> arr = new ArrayList<>();
@@ -28,12 +34,24 @@ class Fundamentals {
         System.out.println("The Value Was not found in the Array");
         return;
     }
+    static void LargestElement(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        System.out.println("PRovide the Length of the Array");
+        n = sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        arr.sort(Comparator.reverseOrder());
+        System.out.println("The Largest ELement is "+ arr.get(0));
+    }
 }
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Executing Fundamentals:");
-        Fundamentals.LinearSearch(sc);
+        // Fundamentals.LinearSearch(sc);
+        Fundamentals.LargestElement(sc);
         sc.close();
     }
 }
