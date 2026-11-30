@@ -10,6 +10,7 @@ import java.io.*;
 // SECOND LARGEST ELEMENT : FOR SECOND LARGEST ELEMENT IN THE ARRAY - WE USE arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); THEN SORT IN DESCENDING ORDER
 // MAX CONSEQUTIVE ONES : Create new array and keep appending and storing their frequency of ones in the new array - then reverse sort and provide the max frequency
 // LEFT ROTATE BY ONE : Create 2 arrays - and then arrTemp.add(arr.get(i)) where i starts from 0 then manually push arrTemp.add(arr.get(0)) - th first index goes to the last of arrTemp hence rotating
+// LEFT ROTATE BY K : Create 2 arrays - and then use arrTemp.add(arr.get(i)) where i starts from k - the places needs to be rotated - then another for loop sstarts from i=0 to i<k for filling the places after rotating at the end of tha array
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
