@@ -56,9 +56,30 @@ class Fundamentals {
             arr.add(sc.nextInt());
         }
         // Remove Duplicates if possible
-        arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new));
+        arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new));
         arr.sort(Comparator.reverseOrder());
         System.out.println("The Second Largest Element is "+arr.get(1));
+    }
+    static void MaxConsequtiveOnes(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        n=sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        int freq = 0;
+        ArrayList<Integer> count = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            if(arr.get(i).equals(1)){
+                freq++;
+            }
+            else{
+                freq=0;
+            }
+            count.add(freq);
+        }
+        count.sort(Comparator.reverseOrder());
+        System.out.println("The Maximum Consequtive Ones are "+count.get(0));
     }
 }
 public class Main {
@@ -67,7 +88,8 @@ public class Main {
         System.out.println("Executing Fundamentals:");
         // Fundamentals.LinearSearch(sc);
         // Fundamentals.LargestElement(sc);
-        Fundamentals.SecondLargestElement(sc);
+        // Fundamentals.SecondLargestElement(sc);
+        Fundamentals.MaxConsequtiveOnes(sc);
         sc.close();
     }
 }
