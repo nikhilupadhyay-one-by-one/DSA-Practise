@@ -86,6 +86,7 @@ class Fundamentals {
     static void LeftRotateArrayByOne(Scanner sc){
         ArrayList<Integer> arr = new ArrayList<>();
         int n;
+        System.out.println("Provide the Size off the arrAY: ");
         n=sc.nextInt();
         for(int i=0;i<n;i++){
             arr.add(sc.nextInt());
@@ -97,6 +98,26 @@ class Fundamentals {
         arrTemp.add(arr.get(0));
         System.out.println("The Left Rotate Array is "+arrTemp);
     }
+    static void LeftRotateArrayByKPlaces(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        System.out.println("SIze of Array: ");
+        n = sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        ArrayList<Integer> arrTemp = new ArrayList<>();
+        int k;
+        System.out.println("Enter the PLaces to ROTAte : ");
+        k=sc.nextInt();
+        for(int i=k;i<n;i++){
+            arrTemp.add(arr.get(i));
+        }
+        for(int i=0;i<k;i++){
+            arrTemp.add(arr.get(i));
+        }
+        System.out.println("The Array Rotated K places is : "+arrTemp);
+    }
 }
 public class Main {
     public static void main(String[] args) {
@@ -106,7 +127,8 @@ public class Main {
         // Fundamentals.LargestElement(sc);
         // Fundamentals.SecondLargestElement(sc);
         // Fundamentals.MaxConsequtiveOnes(sc);
-        Fundamentals.LeftRotateArrayByOne(sc);
+        // Fundamentals.LeftRotateArrayByOne(sc);
+        Fundamentals.LeftRotateArrayByKPlaces(sc);
         sc.close();
     }
 }
