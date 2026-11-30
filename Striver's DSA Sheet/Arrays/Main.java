@@ -83,6 +83,20 @@ class Fundamentals {
         count.sort(Comparator.reverseOrder());
         System.out.println("The Maximum Consequtive Ones are "+count.get(0));
     }
+    static void LeftRotateArrayByOne(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        n=sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        ArrayList<Integer> arrTemp = new ArrayList<>();
+        for(int i=1;i<n;i++){
+            arrTemp.add(arr.get(i));
+        }
+        arrTemp.add(arr.get(0));
+        System.out.println("The Left Rotate Array is "+arrTemp);
+    }
 }
 public class Main {
     public static void main(String[] args) {
@@ -91,7 +105,8 @@ public class Main {
         // Fundamentals.LinearSearch(sc);
         // Fundamentals.LargestElement(sc);
         // Fundamentals.SecondLargestElement(sc);
-        Fundamentals.MaxConsequtiveOnes(sc);
+        // Fundamentals.MaxConsequtiveOnes(sc);
+        Fundamentals.LeftRotateArrayByOne(sc);
         sc.close();
     }
 }
