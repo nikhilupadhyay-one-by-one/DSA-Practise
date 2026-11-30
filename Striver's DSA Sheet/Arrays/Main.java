@@ -7,7 +7,9 @@ import java.io.*;
 // ARRAYLIST - is different from ARRAYS -
 // LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get(index) method and then .equals(t) - where t is the element to compare
 // LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER then u can use .get(index) to display the value at that index
-// SECOND LARGEST ELEMENT : FOR SECOND LARGEST ELEMENT IN THE ARRAY - WE USE arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); THEN SORT IN DESCENDING ORDER
+// SECOND LARGEST ELEMENT : FOR SECOND LARGEST ELEMENT IN THE ARRAY - WE USE arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); THEN SORT IN DESCENDING ORDER
+// MAX CONSEQUTIVE ONES : Create new array and keep appending and storing their frequency of ones in the new array - then reverse sort and provide the max frequency
+
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
