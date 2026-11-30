@@ -9,7 +9,7 @@ import java.io.*;
 // LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER then u can use .get(index) to display the value at that index
 // SECOND LARGEST ELEMENT : FOR SECOND LARGEST ELEMENT IN THE ARRAY - WE USE arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); THEN SORT IN DESCENDING ORDER
 // MAX CONSEQUTIVE ONES : Create new array and keep appending and storing their frequency of ones in the new array - then reverse sort and provide the max frequency
-
+// LEFT ROTATE BY ONE : Create 2 arrays - and then arrTemp.add(arr.get(i)) where i starts from 0 then manually push arrTemp.add(arr.get(0)) - th first index goes to the last of arrTemp hence rotating
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
