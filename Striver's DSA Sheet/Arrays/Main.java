@@ -1,11 +1,13 @@
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import java.io.*;
 
 // NOTES
 // ARRAYLIST - is different from ARRAYS -
 // LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get(index) method and then .equals(t) - where t is the element to compare
 // LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER then u can use .get(index) to display the value at that index
-
+// SECOND LARGEST ELEMENT : FOR SECOND LARGEST ELEMENT IN THE ARRAY - WE USE arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); THEN SORT IN DESCENDING ORDER
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
@@ -45,13 +47,27 @@ class Fundamentals {
         arr.sort(Comparator.reverseOrder());
         System.out.println("The Largest ELement is "+ arr.get(0));
     }
+    static void SecondLargestElement(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        System.out.println("Provide the Size of the Array : ");
+        n = sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        // Remove Duplicates if possible
+        arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new));
+        arr.sort(Comparator.reverseOrder());
+        System.out.println("The Second Largest Element is "+arr.get(1));
+    }
 }
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Executing Fundamentals:");
         // Fundamentals.LinearSearch(sc);
-        Fundamentals.LargestElement(sc);
+        // Fundamentals.LargestElement(sc);
+        Fundamentals.SecondLargestElement(sc);
         sc.close();
     }
 }
