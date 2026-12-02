@@ -149,6 +149,17 @@ class LogicBuilding {
         }
         System.out.println("The New Array is : "+arrTemp);
     }
+    static void RemoveDuplicates(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        System.out.println("PRovide the SIze of the array: ");
+        n = sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new));
+        System.out.println("the New Array is "+arr);
+    }
 }
 
 public class Main {
@@ -161,7 +172,8 @@ public class Main {
         // Fundamentals.MaxConsequtiveOnes(sc);
         // Fundamentals.LeftRotateArrayByOne(sc);
         // Fundamentals.LeftRotateArrayByKPlaces(sc);
-        LogicBuilding.MoveZeroesToTheEnd(sc);
+        // LogicBuilding.MoveZeroesToTheEnd(sc);
+        LogicBuilding.RemoveDuplicates(sc);
         sc.close();
     }
 }
