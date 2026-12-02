@@ -4,6 +4,7 @@ import java.util.stream.Collectors;
 import java.io.*;
 
 // NOTES
+// FUNDAMENTALS
 // ARRAYLIST - is different from ARRAYS -
 // LINEAR SEARCH NOTES : INSTEAD OF .contains() ARRAYLIST uses .get(index) method and then .equals(t) - where t is the element to compare
 // LARGEST ELEMENT NOTES : FOR SORTING ARRAYLIST USES COMPARATOR THEN NATURAL ORDER OR REVERSE ORDER then u can use .get(index) to display the value at that index
@@ -11,6 +12,9 @@ import java.io.*;
 // MAX CONSEQUTIVE ONES : Create new array and keep appending and storing their frequency of ones in the new array - then reverse sort and provide the max frequency
 // LEFT ROTATE BY ONE : Create 2 arrays - and then arrTemp.add(arr.get(i)) where i starts from 0 then manually push arrTemp.add(arr.get(0)) - th first index goes to the last of arrTemp hence rotating
 // LEFT ROTATE BY K : Create 2 arrays - and then use arrTemp.add(arr.get(i)) where i starts from k - the places needs to be rotated - then another for loop sstarts from i=0 to i<k for filling the places after rotating at the end of tha array
+// LOGICBUILDING
+
+
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
@@ -120,6 +124,33 @@ class Fundamentals {
         System.out.println("The Array Rotated K places is : "+arrTemp);
     }
 }
+
+class LogicBuilding {
+    static void MoveZeroesToTheEnd(Scanner sc){
+        ArrayList<Integer> arr = new ArrayList<>();
+        int n;
+        System.out.println("Provide the Length of the Array : ");
+        n=sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+        ArrayList<Integer> arrTemp = new ArrayList<>();
+        int count = 0;
+        for(int i=0;i<n;i++){
+            if(arr.get(i).equals(0)){
+                count++;
+            }
+            else{
+                arrTemp.add(arr.get(i));
+            }
+        }
+        for(int i=0;i<count;i++){
+            arrTemp.add(0);
+        }
+        System.out.println("The New Array is : "+arrTemp);
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -129,7 +160,8 @@ public class Main {
         // Fundamentals.SecondLargestElement(sc);
         // Fundamentals.MaxConsequtiveOnes(sc);
         // Fundamentals.LeftRotateArrayByOne(sc);
-        Fundamentals.LeftRotateArrayByKPlaces(sc);
+        // Fundamentals.LeftRotateArrayByKPlaces(sc);
+        LogicBuilding.MoveZeroesToTheEnd(sc);
         sc.close();
     }
 }
