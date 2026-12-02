@@ -14,7 +14,7 @@ import java.io.*;
 // LEFT ROTATE BY K : Create 2 arrays - and then use arrTemp.add(arr.get(i)) where i starts from k - the places needs to be rotated - then another for loop sstarts from i=0 to i<k for filling the places after rotating at the end of tha array
 // LOGICBUILDING
 // MOVE ZEROES TO END : Keep Counter and loop thru the array as soon as u get 0 increment the counter if not zero then add the elements in the new array list - at the end add zeroes counter number of times.
-
+// REMOVE DUPLICATES : use arraylist and then arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new)); function to remove the duplicates
 
 class Fundamentals {
     static void LinearSearch(Scanner sc) {
