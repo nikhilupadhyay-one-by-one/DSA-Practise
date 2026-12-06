@@ -215,7 +215,8 @@ public class Main {
         // LogicBuilding.MoveZeroesToTheEnd(sc);
         // LogicBuilding.RemoveDuplicates(sc);
         // LogicBuilding.MissingNumber(sc);
-        LogicBuilding.UnionOfTwoSortedArrays(sc);
+        // LogicBuilding.UnionOfTwoSortedArrays(sc);
+        LogicBuilding.IntersectionOfTwoSortedArrays(sc);
         sc.close();
     }
 }
