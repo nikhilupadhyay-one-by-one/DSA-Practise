@@ -160,6 +160,46 @@ class LogicBuilding {
         arr = arr.stream().distinct().collect(Collectors.toCollection(ArrayList::new));
         System.out.println("the New Array is "+arr);
     }
+    static void MissingNumber(Scanner sc){
+        int n;
+        n=sc.nextInt();
+        ArrayList<Integer> arr = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            arr.add(sc.nextInt());
+        }
+    }
+    static void UnionOfTwoSortedArrays(Scanner sc){
+        int a,b;
+        a = sc.nextInt();
+        b = sc.nextInt();
+        ArrayList<Integer> arrOne = new ArrayList<>();
+        ArrayList<Integer> arrTwo = new ArrayList<>();
+        // Array assume to be sorted
+        for(int i=0;i<a;i++){
+            arrOne.add(sc.nextInt());
+        }
+        for(int i=0;i<b;i++){
+            arrTwo.add(sc.nextInt());
+        }
+        int c = a+b;
+        arrOne.add(arrTwo);
+        ArrayList<Integer> arrThree = new ArrayList<>();
+        arrThree = arrOne.sort(Comparator.naturalOrder());
+    }
+    static void IntersectionOfTwoSortedArrays(Scanner sc){
+        int a,b;
+        a=sc.nextInt();
+        b=sc.nextInt();
+        ArrayList<Integer> arrOne = new ArrayList<>();
+        ArrayList<Integer> arrTwo = new ArrayList<>();
+        // Array Assume to be sorted
+        for(int i=0;i<a;i++){
+            arrOne.add(sc.nextInt());
+        }
+        for(int i=0;i<b;i++){
+            arrTwo.add(sc.nextInt());
+        }
+    }
 }
 
 public class Main {
@@ -173,7 +213,9 @@ public class Main {
         // Fundamentals.LeftRotateArrayByOne(sc);
         // Fundamentals.LeftRotateArrayByKPlaces(sc);
         // LogicBuilding.MoveZeroesToTheEnd(sc);
-        LogicBuilding.RemoveDuplicates(sc);
+        // LogicBuilding.RemoveDuplicates(sc);
+        // LogicBuilding.MissingNumber(sc);
+        LogicBuilding.UnionOfTwoSortedArrays(sc);
         sc.close();
     }
 }
