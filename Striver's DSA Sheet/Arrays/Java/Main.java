@@ -1,3 +1,4 @@
+package Java;
 import java.util.*;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -121,7 +122,7 @@ class Fundamentals {
         for(int i=0;i<k;i++){
             arrTemp.add(arr.get(i));
         }
-        System.out.println("The Array Rotated K places is : "+arrTemp);
+        System.out.println("The Array Rotated "+ k +" places is : "+arrTemp);
     }
 }
 
@@ -166,6 +167,13 @@ class LogicBuilding {
         ArrayList<Integer> arr = new ArrayList<>();
         for(int i=0;i<n;i++){
             arr.add(sc.nextInt());
+        }
+        for(int i=0;i<n;i++){
+            if(arr.get(i).equals(i)){
+            }
+            else{
+                System.out.println("The Missing Number is "+i);
+            }
         }
     }
     static void UnionOfTwoSortedArrays(Scanner sc){
@@ -216,7 +224,7 @@ public class Main {
         // LogicBuilding.RemoveDuplicates(sc);
         // LogicBuilding.MissingNumber(sc);
         // LogicBuilding.UnionOfTwoSortedArrays(sc);
-        LogicBuilding.IntersectionOfTwoSortedArrays(sc);
+        // LogicBuilding.IntersectionOfTwoSortedArrays(sc);
         sc.close();
     }
 }
