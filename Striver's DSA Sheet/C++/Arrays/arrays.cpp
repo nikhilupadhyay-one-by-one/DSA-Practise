@@ -139,6 +139,23 @@ class LogicBuilding{
             cout << v_new[i];
         }
     }
+    public : void RemoveDuplicatesFromSortedArray(){
+        // NOTES : Here the best method is - take input - use set as set automatically removes and sorts the arrays.
+        vector<int> v;
+        int n;
+        cin >> n;
+        v.resize(n);
+        for(int i=0;i<n;i++){
+            cin >> v[i];
+        }
+        set<int> s;
+        for(int i=0;i<n;i++){
+            s.emplace(v[i]);
+        }
+        for(int i : s){
+            cout << i << " ";
+        }
+    }
 };
 int main(){
     Fundamentals obj1;
@@ -149,6 +166,7 @@ int main(){
     // obj1.LeftRotateByOne();
     // obj1.LeftRotateByK();
     LogicBuilding obj2;
-    obj2.MoveZeroesToEnd();
+    // obj2.MoveZeroesToEnd();
+    obj2.RemoveDuplicatesFromSortedArray();
     return 0;
 }
