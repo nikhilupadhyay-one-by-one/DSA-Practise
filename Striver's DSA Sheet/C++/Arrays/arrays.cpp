@@ -69,8 +69,28 @@ class Fundamentals{
     //     }
     //     cout << max;
     // }
-    public : void LeftRotateByOne(){
-        // NOTES : use one more vector and push the elements into it from the first vector - use 2 for loops 1 starts from i=k to i<n and the other starts from i=0 to i<k
+    // public : void LeftRotateByOne(){
+    //     // NOTES : use one more vector and push the elements into it from the first vector - use 2 for loops 1 starts from i=k to i<n and the other starts from i=0 to i<k
+    //     vector<int> v;
+    //     int n;
+    //     cin >> n;
+    //     v.resize(n);
+    //     for(int i=0;i<n;i++){
+    //         cin >> v[i];
+    //     }
+    //     vector<int> v_new;
+    //     for(int i=1;i<v.size();i++){
+    //         v_new.push_back(v[i]);
+    //     }
+    //     for(int i=0;i<1;i++){
+    //         v_new.push_back(v[i]);
+    //     }
+    //     for(int i=0;i<n;i++){
+    //         cout << v_new[i] << " ";
+    //     }
+    // }
+    public : void LeftRotateByK(){
+        // NOTES : similarly here get k from input use the same logic of 2 loops from before.
         vector<int> v;
         int n;
         cin >> n;
@@ -79,11 +99,13 @@ class Fundamentals{
             cin >> v[i];
         }
         vector<int> v_new;
-        for(int i=1;i<v.size();i++){
-            v_new.push_back(v[i]);
+        int k;
+        cin >> k;
+        for(int i=k;i<n;i++){
+            v_new.emplace_back(v[i]);
         }
-        for(int i=0;i<1;i++){
-            v_new.push_back(v[i]);
+        for(int i=0;i<k;i++){
+            v_new.emplace_back(v[i]);
         }
         for(int i=0;i<n;i++){
             cout << v_new[i] << " ";
@@ -96,6 +118,7 @@ int main(){
     // obj1.LargestElement();
     // obj1.SecondLargestElement();
     // obj1.MaxConsequtiveOnes();
-    obj1.LeftRotateByOne();
+    // obj1.LeftRotateByOne();
+    obj1.LeftRotateByK();
     return 0;
 }
