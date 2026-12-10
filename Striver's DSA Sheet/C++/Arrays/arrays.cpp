@@ -46,8 +46,31 @@ class Fundamentals{
     //     v.erase(unique(v.begin(),v.end(),v.end()));
     //     cout << "The Second Largest Array Element is " << v[n-2];
     // }
-    public : void MaxConsequtiveOnes(){
-        // NOTES : please bring brain in exam seriously - just check for ones and increment if 1 not found in index "x" then count is 0 for fresh start count again and reiterate to find the max ones.
+    // public : void MaxConsequtiveOnes(){
+    //     // NOTES : please bring brain in exam seriously - just check for ones and increment if 1 not found in index "x" then count is 0 for fresh start count again and reiterate to find the max ones.
+    //     vector<int> v;
+    //     int n;
+    //     cin >> n;
+    //     v.resize(n);
+    //     for(int i=0;i<n;i++){
+    //         cin >> v[i];
+    //     }
+    //     int count=0,max=0;
+    //     for(int i=0;i<v.size();i++){
+    //         if(v[i]==1){
+    //             count++;
+    //         }
+    //         else{
+    //             if(count>max){
+    //                 max=count;
+    //             }
+    //             count=0;
+    //         }
+    //     }
+    //     cout << max;
+    // }
+    public : void LeftRotateByOne(){
+        // NOTES : use one more vector and push the elements into it from the first vector - use 2 for loops 1 starts from i=k to i<n and the other starts from i=0 to i<k
         vector<int> v;
         int n;
         cin >> n;
@@ -55,19 +78,16 @@ class Fundamentals{
         for(int i=0;i<n;i++){
             cin >> v[i];
         }
-        int count=0,max=0;
-        for(int i=0;i<v.size();i++){
-            if(v[i]==1){
-                count++;
-            }
-            else{
-                if(count>max){
-                    max=count;
-                }
-                count=0;
-            }
+        vector<int> v_new;
+        for(int i=1;i<v.size();i++){
+            v_new.push_back(v[i]);
         }
-        cout << max;
+        for(int i=0;i<1;i++){
+            v_new.push_back(v[i]);
+        }
+        for(int i=0;i<n;i++){
+            cout << v_new[i] << " ";
+        }
     }
 };
 int main(){
@@ -75,6 +95,7 @@ int main(){
     // obj1.LinearSearch();
     // obj1.LargestElement();
     // obj1.SecondLargestElement();
-    obj1.MaxConsequtiveOnes();
+    // obj1.MaxConsequtiveOnes();
+    obj1.LeftRotateByOne();
     return 0;
 }
