@@ -112,6 +112,34 @@ class Fundamentals{
         }
     }
 };
+class LogicBuilding{
+    public : void MoveZeroesToEnd(){
+        // NOTES : here we have implemented it in brute force method - this is unoptimised but it works. just put counter and apped it if u encounter 0 if u dont encouter just keep psuheing the elements in the new vector - finally run a for loop for appending all the zeross at the final.
+        vector<int> v;
+        int n;
+        cin >> n;
+        v.resize(n);
+        for(int i=0;i<n;i++){
+            cin >> v[i];
+        }
+        int count=0;
+        vector<int> v_new;
+        for(int i=0;i<v.size();i++){
+            if(v[i]==0){
+                count++;
+            }
+            else{
+                v_new.emplace_back(v[i]);
+            }
+        }
+        for(int i=0;i<count;i++){
+            v_new.emplace_back(0);
+        }
+        for(int i=0;i<v.size();i++){
+            cout << v_new[i];
+        }
+    }
+};
 int main(){
     Fundamentals obj1;
     // obj1.LinearSearch();
@@ -119,6 +147,8 @@ int main(){
     // obj1.SecondLargestElement();
     // obj1.MaxConsequtiveOnes();
     // obj1.LeftRotateByOne();
-    obj1.LeftRotateByK();
+    // obj1.LeftRotateByK();
+    LogicBuilding obj2;
+    obj2.MoveZeroesToEnd();
     return 0;
 }
