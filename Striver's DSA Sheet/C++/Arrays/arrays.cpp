@@ -157,6 +157,7 @@ class LogicBuilding{
         }
     }
     public : void FindMissingNumber(){
+        // NOTES : here the method is get min, max and then iterate through a loop to get the missing element - as soon as you find it cout and return;
         vector<int> v;
         int n;
         cin >> n;
@@ -173,6 +174,21 @@ class LogicBuilding{
         }
         // get max - get min - iterate thriguh the loop - if not available in index[] then cout and break the loop
     }
+    public : void UnionOfTwoSortedArrays(){
+        vector<int> v1 = {1,2,3,4,5};
+        vector<int> v2 = {0,6};
+        set<int> s;
+        for(int x : v1){
+            s.emplace(x);
+        }
+        for(int x : v2){
+            s.emplace(x);
+        }
+        for(auto it : s){
+            cout << it << " ";
+        }
+    }
+    public : void IntersectionOfTwoSortedArrays(){}
 };
 int main(){
     Fundamentals obj1;
@@ -185,6 +201,7 @@ int main(){
     LogicBuilding obj2;
     // obj2.MoveZeroesToEnd();
     // obj2.RemoveDuplicatesFromSortedArray();
-    obj2.FindMissingNumber();
+    // obj2.FindMissingNumber();
+    obj2.UnionOfTwoSortedArrays();
     return 0;
 }
