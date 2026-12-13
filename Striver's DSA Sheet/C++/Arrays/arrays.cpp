@@ -175,6 +175,7 @@ class LogicBuilding{
         // get max - get min - iterate thriguh the loop - if not available in index[] then cout and break the loop
     }
     public : void UnionOfTwoSortedArrays(){
+        // NOTES : here get input in vector as usual - they are already given in sorted order - use a set and use a for loop to push elements one by one since full emplace_back is not allowed by set then displpay using for each loop using auto iterator
         vector<int> v1 = {1,2,3,4,5};
         vector<int> v2 = {0,6};
         set<int> s;
@@ -188,7 +189,25 @@ class LogicBuilding{
             cout << it << " ";
         }
     }
-    public : void IntersectionOfTwoSortedArrays(){}
+    public: void IntersectionOfTwoSortedArrays() {
+        // NOTES : get 2 loops check if they are equal then push
+        vector<int> v1 = {1,2,3,4,5};
+        vector<int> v2 = {0,1,2,5,6};
+        vector<int> v;
+
+        for(auto x : v1) {
+            for(auto y : v2) {
+                if(x == y) {
+                    v.emplace_back(x);
+                    break;
+                }
+            }
+        }
+
+        for(auto it : v) {
+            cout << it << " ";
+        }
+    }
 };
 int main(){
     Fundamentals obj1;
@@ -202,6 +221,7 @@ int main(){
     // obj2.MoveZeroesToEnd();
     // obj2.RemoveDuplicatesFromSortedArray();
     // obj2.FindMissingNumber();
-    obj2.UnionOfTwoSortedArrays();
+    // obj2.UnionOfTwoSortedArrays();
+    obj2.IntersectionOfTwoSortedArrays();
     return 0;
 }
