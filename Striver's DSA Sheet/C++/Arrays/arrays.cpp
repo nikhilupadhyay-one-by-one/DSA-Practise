@@ -156,6 +156,23 @@ class LogicBuilding{
             cout << i << " ";
         }
     }
+    public : void FindMissingNumber(){
+        vector<int> v;
+        int n;
+        cin >> n;
+        v.resize(n);
+        for(int i=0;i<v.size();i++){
+            cin >> v[i];
+        }
+        int max = *max_element(v.begin(),v.end());
+        int min = *min_element(v.begin(),v.end());
+        for(int i=min;i<max;i++){
+            if(v[i]!=i){
+                cout << "The Missing Number is " << i ; return;
+            }
+        }
+        // get max - get min - iterate thriguh the loop - if not available in index[] then cout and break the loop
+    }
 };
 int main(){
     Fundamentals obj1;
@@ -167,6 +184,7 @@ int main(){
     // obj1.LeftRotateByK();
     LogicBuilding obj2;
     // obj2.MoveZeroesToEnd();
-    obj2.RemoveDuplicatesFromSortedArray();
+    // obj2.RemoveDuplicatesFromSortedArray();
+    obj2.FindMissingNumber();
     return 0;
 }
